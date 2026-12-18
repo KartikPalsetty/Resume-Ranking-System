@@ -1,0 +1,25 @@
+flowchart TB
+    A[resume-atlas dataset] --> C[clean + preprocess_text]
+    subgraph Text["Text similarity"]
+        G[TF-IDF cosine]
+        H[MiniLM cosine]
+    end
+    subgraph Profile["Profile signals"]
+        D[extract_skills]
+        E[extract_experience]
+        F[extract_education_level]
+    end
+    C --> G
+    C --> H
+    A --> D
+    A --> E
+    A --> F
+    I[Job description] --> J
+    G --> J[ResumeRanker]
+    H --> J
+    D --> J
+    E --> J
+    F --> J
+    J --> K[Weighted fusion + MinMax]
+    K --> M[Top-N candidates]
+    M --> N[NDCG and P@k]
