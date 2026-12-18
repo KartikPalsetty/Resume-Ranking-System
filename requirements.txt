@@ -1,0 +1,11 @@
+torch
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+nltk
+tqdm
+datasets
+sentence-transformers
+pdfplumber
